@@ -1,0 +1,24 @@
+[project]
+name = "slot-pulse"
+version = "0.1.0"
+description = "Slot monitoring toolkit: browser form checker + HTTP API poller with Telegram alerts"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "httpx>=0.27",
+  "pydantic-settings>=2.0",
+  "playwright>=1.40",
+  "python-dotenv>=1.0",
+]
+
+[project.scripts]
+slot-pulse-browser = "slot_pulse.browser.cli:main"
+slot-pulse-api = "slot_pulse.api.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["slot_pulse*"]

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Demo Booking Portal</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 420px; margin: 2rem auto; }
+    label { display: block; margin-top: 0.75rem; }
+    #status { margin-top: 1rem; padding: 0.75rem; background: #f4f4f4; }
+  </style>
+</head>
+<body>
+  <h1>Demo booking portal</h1>
+  <p>Local fixture for Slot Pulse browser monitor.</p>
+
+  <label>City
+    <select id="city">
+      <option>North Hub</option>
+      <option>South Hub</option>
+      <option>East Desk</option>
+    </select>
+  </label>
+
+  <label>Category
+    <select id="category">
+      <option>Short visit</option>
+      <option>Long stay</option>
+    </select>
+  </label>
+
+  <label>Purpose
+    <select id="purpose">
+      <option>Tourism</option>
+      <option>Business</option>
+    </select>
+  </label>
+
+  <p style="margin-top:1rem">
+    <button id="check-slots" type="button">Check slots</button>
+  </p>
+
+  <div id="status">Idle</div>
+  <div id="earliest-slot" hidden></div>
+
+  <script>
+    const status = document.getElementById("status");
+    const flag = document.getElementById("earliest-slot");
+    document.getElementById("check-slots").addEventListener("click", () => {
+      const city = document.getElementById("city").value;
+      const open = city === "North Hub" && Math.random() > 0.35;
+      if (open) {
+        flag.hidden = false;
+        flag.textContent = "Earliest available: 2026-12-18 10:30";
+        status.textContent = "Slot available";
+      } else {
+        flag.hidden = true;
+        flag.textContent = "";
+        status.textContent = "No appointments in selected filters";
+      }
+    });
+  </script>
+</body>
+</html>
